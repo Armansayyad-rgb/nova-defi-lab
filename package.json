@@ -1,0 +1,44 @@
+{
+  "name": "nova-defi-lab",
+  "private": true,
+  "version": "3.1.0",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"vite --host 127.0.0.1\"",
+    "dev:api": "node server/index.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:backend": "node --test test/backend.test.mjs",
+    "test:all": "npm run test:backend && npm test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@openzeppelin/contracts": "^5.1.0",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "solc": "0.8.24",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "hardhat": "^2.26.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
